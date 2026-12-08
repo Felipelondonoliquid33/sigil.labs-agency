@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="628" viewBox="0 0 1200 628">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c1810"/>
+      <stop offset="50%" stop-color="#14261a"/>
+      <stop offset="100%" stop-color="#1b1c22"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="628" fill="url(#bg)"/>
+  <line x1="600" y1="0" x2="600" y2="628" stroke="#f7e3bd" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="6 8"/>
+  <rect x="64" y="64" width="1072" height="500" rx="12" fill="none" stroke="#f4f1e6" stroke-opacity="0.18" stroke-width="2"/>
+  <text x="110" y="156" font-family="Work Sans, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="#f7e3bd">SIGIL LABS · HISTORIA INTERACTIVA</text>
+  <text x="110" y="290" font-family="Newsreader, Georgia, serif" font-size="84" font-weight="600" fill="#f4f1e6">La que bajó</text>
+  <text x="110" y="382" font-family="Newsreader, Georgia, serif" font-size="84" font-weight="600" font-style="italic" fill="#f7e3bd">del monte</text>
+  <text x="110" y="454" font-family="Work Sans, system-ui, sans-serif" font-size="26" fill="#d9d4c7">Desplazamiento forzado y paramilitarismo en Colombia,</text>
+  <text x="110" y="490" font-family="Work Sans, system-ui, sans-serif" font-size="26" fill="#d9d4c7">contados desde los dos lugares que partieron a una mujer.</text>
+  <text x="110" y="538" font-family="Work Sans, system-ui, sans-serif" font-size="18" letter-spacing="2" fill="#9fb59e">EL MONTE  ·  LA CIUDAD</text>
+</svg>

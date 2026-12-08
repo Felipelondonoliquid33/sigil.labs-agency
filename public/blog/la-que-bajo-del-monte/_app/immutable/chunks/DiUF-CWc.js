@@ -1,0 +1,1 @@
+var s;const e=((s=globalThis.__sveltekit_1flpkac)==null?void 0:s.base)??"/blog/la-que-bajo-del-monte";var a;const l=((a=globalThis.__sveltekit_1flpkac)==null?void 0:a.assets)??e;export{l as a,e as b};

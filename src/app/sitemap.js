@@ -16,6 +16,7 @@ export default function sitemap() {
     "/services/agentic-ai-systems",
     "/services/interactive-web-experiences",
     "/services/agentic-enablement",
+    "/es/services/capacitacion-ia",
     "/services/agentic-products",
     "/es/services/agentic-products",
     "/cases",

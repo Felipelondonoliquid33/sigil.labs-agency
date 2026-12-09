@@ -17,7 +17,7 @@ import styles from "./agentic-products.module.css";
      steps  string[]  the four step titles (already language-resolved)
    ──────────────────────────────────────────────────────────────────────────── */
 
-export default function ProcessAgent({ steps }) {
+export default function ProcessAgent({ steps, variant = "default" }) {
   const wrap = useRef(null);
   const canvasRef = useRef(null);
   const items = useRef([]);
@@ -39,7 +39,7 @@ export default function ProcessAgent({ steps }) {
         io.disconnect();
         import("./processScene").then(({ createProcessScene }) => {
           if (cancelled) return;
-          cleanup = createProcessScene({ wrapEl, canvas, items, activeRef, hoverRef, setActive, stepCount: steps.length });
+          cleanup = createProcessScene({ wrapEl, canvas, items, activeRef, hoverRef, setActive, stepCount: steps.length, variant });
         });
       },
       { rootMargin: "60% 0px" }
@@ -50,7 +50,7 @@ export default function ProcessAgent({ steps }) {
       io.disconnect();
       cleanup?.();
     };
-  }, [steps.length]);
+  }, [steps.length, variant]);
 
   return (
     <div ref={wrap} className={styles.processWrap}>

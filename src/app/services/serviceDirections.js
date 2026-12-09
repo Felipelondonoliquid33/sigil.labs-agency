@@ -31,13 +31,23 @@ export const serviceDirections = {
   },
   "agentic-enablement": {
     number: "04", mode: "intelligence", lines: ["BUILD IT WITH", "YOUR OWN TEAM."],
-    caption: "Consulting that leaves the capability behind.",
-    approach: "Diagnose the work. Build one system together. Transfer the method.",
-    deckTitle: "The second workflow should not need us.",
+    caption: "AI training, governance and educational systems that leave the capability behind.",
+    approach: "Diagnose the work. Govern the data. Train the team hands-on.",
+    deckTitle: "What stays inside your company.",
     proofTitle: "Capability, not dependency.",
-    outcomes: ["A prioritised map of the workflows where AI actually pays, with the ones to skip.", "One production workflow built in the open with your engineers and operators.", "The routing rules, evaluation gates and cost model your team can extend alone."],
-    steps: ["Diagnose the workflow", "Build the first system together", "Document the method", "Hand over and step back"],
+    outcomes: ["A tailored AI curriculum and safe-use governance policy (CertiProf® AIGPC™).", "80% hands-on workshops on your team's real documents, spreadsheets and processes.", "Internal no-code assistants or full educational platforms & AI tutors your team owns."],
+    steps: ["Audit & governance", "Design the syllabus", "Train hands-on", "Launch assistants & scale"],
     closing: "KEEP THE CAPABILITY.\nNOT THE VENDOR.", next: "agentic-products", nextName: "Agentic Products",
+    es: {
+      lines: ["FORMA AL EQUIPO.", "QUEDA EL SISTEMA."],
+      caption: "Capacitación en IA desde cero, gobernanza y sistemas educativos agénticos.",
+      approach: "Diagnosticamos. Definimos gobernanza. Capacitamos sobre el trabajo real.",
+      deckTitle: "Lo que queda en tu organización.",
+      proofTitle: "Capacidad propia, no dependencia.",
+      outcomes: ["Pensum a medida y política de uso seguro de IA (CertiProf® AIGPC™).", "Talleres 80% prácticos sobre los documentos, correos y procesos reales del equipo.", "Asistentes internos funcionando o plataformas LMS y tutores IA en producción."],
+      steps: ["Diagnóstico y gobernanza", "Diseño del pensum", "Formación práctica", "Asistentes y escalamiento"],
+      closing: "QUÉDATE CON EL CRITERIO.\nNO CON EL PROVEEDOR.", nextName: "Productos Agénticos",
+    },
   },
   /* Not a numbered service in the rail: this is the productised view of the
      same practice, reached from the enablement page. The spine of the page is

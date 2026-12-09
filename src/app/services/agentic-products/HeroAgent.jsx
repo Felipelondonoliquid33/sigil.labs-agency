@@ -42,7 +42,7 @@ export function stepSpring(s, target, dt, k = 70, z = 0.62) {
   return s.v;
 }
 
-export function buildRobot(track) {
+export function buildRobot(track, { cap = false } = {}) {
   const neutral = paintMatcap(
     [[0, "#ffffff"], [0.28, "#f2f4f7"], [0.62, "#cdd3db"], [1, "#8b95a2"]],
     "rgba(255,255,255,0.4)"
@@ -128,12 +128,34 @@ export function buildRobot(track) {
   antenna.add(mesh(geo(new THREE.CylinderGeometry(0.012, 0.012, 0.2, 8)), M.ink, 0, 0.1, 0));
   antenna.add(mesh(geo(new THREE.SphereGeometry(0.04, 16, 12)), M.volt, 0, 0.22, 0));
 
-  return { root, pose, body, head, eyes, eyeL, eyeR, antenna, arms, treads, chest, shadow };
+  /* Teacher variant (training page): a mortarboard replaces the antenna, and
+     its tassel swings on the same spring the antenna used. */
+  let tassel = null;
+  if (cap) {
+    antenna.visible = false;
+    const capGroup = new THREE.Group();
+    capGroup.position.set(0, 0.22, 0);
+    capGroup.rotation.z = -0.08;
+    head.add(capGroup);
+    capGroup.add(mesh(box(0.3, 0.09, 0.28, 0.03), M.ink, 0, 0, 0));
+    const board = mesh(box(0.52, 0.024, 0.52, 0.01), M.ink, 0, 0.055, 0);
+    board.rotation.y = Math.PI / 4;
+    capGroup.add(board);
+    capGroup.add(mesh(geo(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 12)), M.volt, 0, 0.075, 0));
+    tassel = new THREE.Group();
+    tassel.position.set(0.25, 0.06, 0.08);
+    capGroup.add(tassel);
+    tassel.add(mesh(geo(new THREE.CylinderGeometry(0.007, 0.007, 0.14, 6)), M.volt, 0, -0.07, 0));
+    tassel.add(mesh(geo(new THREE.CylinderGeometry(0.018, 0.03, 0.06, 10)), M.volt, 0, -0.16, 0));
+  }
+
+  return { root, pose, body, head, eyes, eyeL, eyeR, antenna, tassel, arms, treads, chest, shadow };
 }
 
 /* `contained` keeps the agent inside its own box (used on the home page); by
    default it uses a fixed canvas so it can travel between sections. */
-export default function HeroAgent({ contained = false }) {
+export default function HeroAgent({ contained = false, variant = "default" }) {
+  const teacher = variant === "teacher";
   const slot = useRef(null);
   const canvasRef = useRef(null);
 
@@ -163,7 +185,7 @@ export default function HeroAgent({ contained = false }) {
     const scene = new THREE.Scene();
     // Pixel camera: one world unit = one CSS pixel, y up.
     const camera = new THREE.OrthographicCamera(0, 1, 0, -1, -2000, 2000);
-    const R = buildRobot(track);
+    const R = buildRobot(track, { cap: teacher });
     scene.add(R.root);
 
     let vw = 1;
@@ -209,12 +231,16 @@ export default function HeroAgent({ contained = false }) {
       eyeY: makeSpring(),
       happy: makeSpring(),
       x: makeSpring(vw * 0.7),
-      y: makeSpring(vh * 0.6),
-      size: makeSpring(200),
+      // Teacher variant drops in from above the fold on first paint.
+      y: makeSpring(teacher && !reduced ? -240 : vh * 0.6),
+      size: makeSpring(teacher && !reduced ? 140 : 200),
+      raise: makeSpring(),
     };
     let blinkAt = 1.5;
     let blinkT = -1;
-    let hopT = -10;
+    // First-visit greeting: lands, hops, waves once. Rare by design.
+    const helloAt = performance.now() / 1000 + 0.75;
+    let hopT = teacher && !reduced ? helloAt - 0.1 : -10;
     let lastHappy = 0;
     let prevX = S.x.v;
 
@@ -315,7 +341,11 @@ export default function HeroAgent({ contained = false }) {
         stepSpring(S.yaw, yawT, dt, 60, 0.55);
         stepSpring(S.pitch, pitchT, dt, 60, 0.55);
         stepSpring(S.bodyYaw, yawT * 0.3, dt, 22, 0.7);
-        stepSpring(S.happy, near, dt, 50, 0.6);
+        // Greeting window: arm up, eyes smiling, then back to work.
+        const hw = teacher ? (t - helloAt) / 1.9 : -1;
+        const greeting = hw > 0 && hw < 1 ? 1 : 0;
+        stepSpring(S.raise, greeting, dt, 55, 0.62);
+        stepSpring(S.happy, Math.max(near, greeting), dt, 50, 0.6);
         stepSpring(S.eyeX, clamp(dx / vw, -1, 1) * 0.03, dt, 120, 0.7);
         stepSpring(S.eyeY, clamp(-dy / vh, -1, 1) * 0.02, dt, 120, 0.7);
       }
@@ -356,8 +386,15 @@ export default function HeroAgent({ contained = false }) {
       R.arms.forEach((arm, i) => {
         const wave = S.happy.v * Math.sin(t * 9 + i * Math.PI) * 0.25;
         arm.rotation.x = (reduced ? 0 : Math.sin(t * 2.1 + i) * 0.06) + S.lean.v * 0.6;
-        arm.rotation.z = (i === 0 ? 1 : -1) * (S.happy.v * 0.5 + wave);
+        const base = (i === 0 ? 1 : -1) * (S.happy.v * 0.5 + wave);
+        // Right arm lifts and waves during the greeting.
+        const hello = i === 1 ? S.raise.v * (2.5 + Math.sin(t * 15) * 0.32) : 0;
+        arm.rotation.z = base * (1 - (i === 1 ? S.raise.v : 0)) + hello;
       });
+      if (R.tassel) {
+        R.tassel.rotation.z = S.ant.v * 1.4 - S.yaw.vel * 0.05 + (reduced ? 0 : Math.sin(t * 2.4) * 0.07);
+        R.tassel.rotation.x = -S.pitch.v * 0.6 + hop * 1.5;
+      }
       R.shadow.scale.set(0.95 - hop * 1.2, 0.22 - hop * 0.3, 1);
       R.shadow.position.y = -0.34 - hop;
       canvas.style.opacity = String(1 - exit);
@@ -403,7 +440,7 @@ export default function HeroAgent({ contained = false }) {
       track.textures.forEach((tx) => tx.dispose());
       renderer.dispose();
     };
-  }, [contained]);
+  }, [contained, teacher]);
 
   return (
     <div ref={slot} className={styles.heroAgentSlot} aria-hidden="true">

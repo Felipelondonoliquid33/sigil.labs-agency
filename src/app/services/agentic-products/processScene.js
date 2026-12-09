@@ -20,7 +20,8 @@ const dropFrom = (t, h) => {
   return Math.sin(((x - 0.72) / 0.28) * Math.PI) * h * 0.07;
 };
 
-export function createProcessScene({ wrapEl, canvas, items, activeRef, hoverRef, setActive, stepCount }) {
+export function createProcessScene({ wrapEl, canvas, items, activeRef, hoverRef, setActive, stepCount, variant = "default" }) {
+    const cohort = variant === "cohort";
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const track = { textures: [], materials: [], geometries: [] };
     let renderer;
@@ -33,9 +34,24 @@ export function createProcessScene({ wrapEl, canvas, items, activeRef, hoverRef,
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(0, 1, 0, -1, -2000, 2000);
 
-    const R = buildRobot(track);
+    const R = buildRobot(track, { cap: cohort });
     const baby = buildRobot(track);
     scene.add(R.root, baby.root);
+
+    // Cohort variant (training page): a squad of 4 mini mascot agents stationed
+    // across the 4 process steps, waking up and celebrating as the teacher tours.
+    const squad = cohort
+      ? Array.from({ length: Math.min(4, stepCount) }, (_, idx) => {
+          const bot = buildRobot(track, { cap: idx === 3 });
+          scene.add(bot.root);
+          return {
+            bot,
+            scale: [0.54, 0.58, 0.52, 0.62][idx] || 0.55,
+            phase: idx * 1.4,
+            blinkPeriod: 3.1 + idx * 0.65,
+          };
+        })
+      : [];
 
     const flat = (color) => {
       const m = new THREE.MeshBasicMaterial({ color });
@@ -199,8 +215,8 @@ export function createProcessScene({ wrapEl, canvas, items, activeRef, hoverRef,
         tapeTip = handX + len;
       }
 
-      // The baby agent: assembled at step 2, awake at step 3.
-      const showBaby = current >= 2;
+      // The baby agent: assembled at step 2, awake at step 3 (default variant).
+      const showBaby = !cohort && current >= 2;
       baby.root.visible = showBaby;
       if (showBaby) {
         const bu = unit * 0.48;
@@ -241,6 +257,67 @@ export function createProcessScene({ wrapEl, canvas, items, activeRef, hoverRef,
         babyHome = null;
       }
 
+      // Cohort squad: 4 mascot agents living along the 4-step process rule.
+      if (cohort && squad.length) {
+        const wr = wrapEl.getBoundingClientRect();
+        squad.forEach((member, idx) => {
+          const li = items.current[idx]?.getBoundingClientRect();
+          if (!li) {
+            member.bot.root.visible = false;
+            return;
+          }
+          member.bot.root.visible = true;
+          const su = unit * member.scale;
+          const sx = li.left - wr.left + li.width * 0.74;
+          const sy = li.top - wr.top - 0.33 * su;
+          const trained = reduced || current >= idx;
+          const focus = current === idx;
+          const finale = current === stepCount - 1 && age > 0.65;
+          const b = reduced ? 0 : Math.sin(t * 2.3 + member.phase);
+          const hopH =
+            !reduced && (finale || (focus && age > 0.45))
+              ? Math.abs(Math.sin(t * (finale ? 5.2 : 4.2) + member.phase)) * (finale ? 0.2 : 0.14) * su
+              : 0;
+
+          member.bot.root.position.set(sx, -(sy - hopH), -10);
+          member.bot.root.scale.setScalar(su);
+          // Turn gently toward the teacher robot or cursor.
+          const watchingBot = t - pointer.last < 2 && pointer.y > -120 && pointer.y < h + 80;
+          const lookX = watchingBot ? pointer.x : S.x.v;
+          const lookY = watchingBot ? pointer.y : S.y.v - 0.3 * unit;
+          const myaw = clamp((lookX - sx) / 260, -1, 1) * 0.65;
+          const mpitch = clamp((lookY - (sy - 0.35 * su)) / 240, -1, 1) * 0.35;
+
+          member.bot.pose.rotation.set(0.22, -0.35 + myaw * 0.35, 0);
+          member.bot.body.position.y = b * 0.01;
+          member.bot.body.scale.set(1 + b * 0.012, 1 - b * 0.014, 1);
+          member.bot.head.rotation.set(mpitch * 0.65, myaw * 0.65, trained ? Math.sin(t * 2.2 + member.phase) * 0.06 : 0.16);
+
+          const mblink = reduced ? 0 : Math.max(0, 1 - Math.abs(((t + member.phase) % member.blinkPeriod) - (member.blinkPeriod - 0.14)) / 0.08);
+          const mlid = trained ? Math.max(0.1, 1 - mblink * 0.9 - (finale ? 0.45 : 0)) : 0.22;
+          member.bot.eyeL.scale.y = mlid;
+          member.bot.eyeR.scale.y = mlid;
+
+          if (member.bot.antenna) {
+            member.bot.antenna.rotation.z = reduced ? 0 : Math.sin(t * 3.4 + member.phase) * 0.12;
+          }
+          if (member.bot.tassel) {
+            member.bot.tassel.rotation.z = reduced ? 0 : Math.sin(t * 3.0 + member.phase) * 0.14;
+            member.bot.tassel.rotation.x = hopH * 0.02;
+          }
+          member.bot.arms.forEach((arm, ai) => {
+            const waving = !reduced && (finale || (focus && age > 0.55));
+            const dir = ai === 0 ? -1 : 1;
+            arm.rotation.z = waving
+              ? dir * (1.55 + Math.sin(t * 9.5 + member.phase + ai * 1.4) * 0.35)
+              : trained
+                ? dir * (0.25 + Math.sin(t * 2.6 + member.phase) * 0.08)
+                : 0;
+          });
+          member.bot.shadow.scale.set(0.95 - (hopH / su) * 1.1, 0.22 - (hopH / su) * 0.28, 1);
+        });
+      }
+
       // Where to look: the cursor if it is here, else at what it is doing.
       const headY = S.y.v - 0.42 * unit;
       const watching = t - pointer.last < 2 && pointer.y > -120 && pointer.y < h + 80;
@@ -277,6 +354,10 @@ export function createProcessScene({ wrapEl, canvas, items, activeRef, hoverRef,
       R.eyeL.scale.y = lid;
       R.eyeR.scale.y = lid;
       R.antenna.rotation.z = S.ant.v + (reduced ? 0 : Math.sin(t * 3.1) * 0.05);
+      if (R.tassel) {
+        R.tassel.rotation.z = S.ant.v * 1.4 + (reduced ? 0 : Math.sin(t * 2.6) * 0.08);
+        R.tassel.rotation.x = -S.pitch.v * 0.5 + (arc / Math.max(unit, 1)) * 0.6;
+      }
       // right arm reaches while it works, both wave at the end
       const reach = current < 3 ? Math.sin(clamp01(act * 1.4) * Math.PI * 0.5) : 0;
       R.arms[0].rotation.set(0, 0, cheer ? -(1.7 + Math.sin(t * 9) * 0.35) : 0);

@@ -490,8 +490,11 @@ const Menu = ({ pageRef }) => {
         </div>
 
         {/* The flagship page, one click away without opening the menu. It is
-            hidden there, where the language switch uses the same spot. */}
-        {!pathname?.endsWith("/services/agentic-products") && !isMenuOpen && (
+            hidden on bilingual service pages where the language switch uses the same spot. */}
+        {!pathname?.endsWith("/services/agentic-products") &&
+          !pathname?.endsWith("/services/agentic-enablement") &&
+          !pathname?.endsWith("/services/capacitacion-ia") &&
+          !isMenuOpen && (
           <Link href="/services/agentic-products" className="nav-agents">
             <span aria-hidden="true" />
             AI Agents

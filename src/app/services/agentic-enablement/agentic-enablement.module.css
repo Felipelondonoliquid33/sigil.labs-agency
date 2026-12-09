@@ -1,0 +1,768 @@
+/* Dedicated styles for /services/agentic-enablement & /es/services/agentic-enablement.
+   Matches the editorial card language of agentOffer.module.css and services.module.css:
+   #090c12 obsidian surfaces, #ccff00 volt accents, PP Neue Montreal typography. */
+
+.wrap {
+  font-family: "PP Neue Montreal", system-ui, sans-serif;
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  /* Opaque and above the fixed hero-agent canvas, so the robot never shows
+     through the gaps between cards and fights the copy. */
+  position: relative;
+  z-index: 1;
+  background: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.inner {
+  max-width: 1140px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ── Credential & Governance Trust Strip ─────────────────────────────── */
+.trustCard {
+  background: #090c12;
+  color: #f1f5f9;
+  border-radius: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  border: 1px solid rgba(204, 255, 0, 0.16);
+}
+
+.badgeWrap {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 1rem 1rem 0.85rem;
+  border-radius: 1.1rem;
+  background: radial-gradient(circle at center, rgba(204, 255, 0, 0.16), rgba(255, 255, 255, 0.03) 70%);
+  border: 1px solid rgba(241, 245, 249, 0.14);
+  text-decoration: none;
+  transition: border-color 220ms ease, transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Light sweep across the badge every few seconds: reads as "verified". */
+.badgeWrap::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: translateX(0) skewX(-12deg);
+  animation: badgeSheen 5.5s cubic-bezier(0.77, 0, 0.175, 1) 2s infinite;
+  pointer-events: none;
+}
+
+@keyframes badgeSheen {
+  0%, 70% { transform: translateX(0) skewX(-12deg); }
+  100% { transform: translateX(480%) skewX(-12deg); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .badgeWrap:hover {
+    border-color: rgba(204, 255, 0, 0.6);
+    transform: translateY(-3px);
+  }
+}
+
+.badgeImg {
+  width: 132px;
+  height: 132px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.5));
+}
+
+.badgeTag {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-volt, #ccff00);
+  font-weight: 600;
+}
+
+.trustContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent-volt, #ccff00);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.trustTitle {
+  margin: 0;
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  max-width: 26ch;
+}
+
+.trustBody {
+  margin: 0;
+  color: #e2e8f0;
+  font-size: clamp(1.02rem, 1.2vw, 1.12rem);
+  line-height: 1.65;
+  max-width: 60ch;
+}
+
+.metricsRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  padding-top: 1.35rem;
+}
+
+.metricsRule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(241, 245, 249, 0.2);
+}
+
+.metric b {
+  display: block;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  color: var(--accent-volt, #ccff00);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric > span {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+/* ── Two Core Pillars (Corporate Training + EdTech Systems) ──────────── */
+.pillarsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.pillarCard {
+  position: relative;
+  overflow: hidden;
+  background: #090c12;
+  color: #f1f5f9;
+  border-radius: 1.5rem;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  border: 1px solid rgba(241, 245, 249, 0.1);
+  transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1), border-color 260ms ease, box-shadow 260ms ease;
+}
+
+.pillarRule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent-volt, #ccff00);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pillarCard:hover {
+    transform: translateY(-6px);
+    border-color: rgba(204, 255, 0, 0.45);
+    box-shadow: 0 24px 50px rgba(4, 5, 7, 0.28);
+  }
+}
+
+.pillarNum {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-volt, #ccff00);
+  font-weight: 700;
+}
+
+.pillarTitle {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.pillarDesc {
+  margin: 0;
+  color: #e2e8f0;
+  font-size: clamp(1.02rem, 1.15vw, 1.1rem);
+  line-height: 1.65;
+}
+
+.pillarList {
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.pillarList li {
+  padding-left: 1.5rem;
+  position: relative;
+  color: #f1f5f9;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.pillarList li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--accent-volt, #ccff00);
+  font-weight: 700;
+}
+
+.pillarLink {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent-volt, #ccff00);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pillarLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── Interactive Pensum / Curriculum by Industry ─────────────────────── */
+.pensumCard {
+  background: #090c12;
+  color: #f1f5f9;
+  border-radius: 1.5rem;
+  padding: clamp(1.5rem, 4.5vw, 3.25rem);
+  border: 1px solid rgba(241, 245, 249, 0.1);
+}
+
+.pensumHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.pensumTitle {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.8vw, 2.75rem);
+  line-height: 1.06;
+  max-width: 24ch;
+}
+
+.pensumSub {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1.55;
+  max-width: 60ch;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.75rem;
+}
+
+.tab {
+  cursor: pointer;
+  border: 1px solid rgba(241, 245, 249, 0.2);
+  background: rgba(255, 255, 255, 0.03);
+  color: #cbd5e1;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.tab:hover {
+  border-color: rgba(204, 255, 0, 0.5);
+  color: #f8fafc;
+}
+
+.tab[data-active="true"] {
+  background: var(--accent-volt, #ccff00);
+  color: #040507;
+  border-color: var(--accent-volt, #ccff00);
+}
+
+.audienceBar {
+  padding: 0.9rem 1.15rem;
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(241, 245, 249, 0.1);
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  line-height: 1.45;
+}
+
+.audienceBar strong {
+  color: var(--accent-volt, #ccff00);
+  margin-right: 0.45rem;
+}
+
+.modulesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.moduleItem {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(241, 245, 249, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.moduleMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-volt, #ccff00);
+  font-weight: 700;
+}
+
+.moduleName {
+  margin: 0;
+  font-size: 1.08rem;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+
+.moduleDesc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.deliverables {
+  margin-top: 1.75rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(241, 245, 249, 0.14);
+}
+
+.deliverablesLabel {
+  margin: 0 0 0.85rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.chip {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: #e2e8f0;
+  background: rgba(204, 255, 0, 0.08);
+  border: 1px solid rgba(204, 255, 0, 0.22);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+/* ── Diagnosis Card + Interactive Chalkboard Teacher ─────────────────── */
+.diagCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: center;
+}
+
+.diagCopy {
+  min-width: 0;
+}
+
+.diagSteps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.diagStep {
+  cursor: pointer;
+  transition: border-color 200ms ease, opacity 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  opacity: 0.65;
+}
+
+.diagStep[data-active="true"] {
+  opacity: 1;
+  border-top-color: var(--accent-volt, #ccff00);
+}
+
+.boardStage {
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+
+.chalkboard {
+  position: relative;
+  border-radius: 1.15rem;
+  padding: 1.35rem 1.4rem 1.85rem;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(204, 255, 0, 0.09), transparent 55%),
+    linear-gradient(155deg, #10191f 0%, #0a1014 60%, #070b0f 100%);
+  border: 2px solid rgba(204, 255, 0, 0.28);
+  box-shadow:
+    inset 0 0 36px rgba(0, 0, 0, 0.65),
+    0 20px 44px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.chalkboard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(241, 245, 249, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241, 245, 249, 0.035) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+
+.chalkHeader {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.chalkTag {
+  font-family: "Geist Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-volt, #ccff00);
+}
+
+.chalkDots {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.chalkDot {
+  border: 1px solid rgba(241, 245, 249, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  font-family: "Geist Mono", monospace;
+  font-size: 0.68rem;
+  padding: 0.22rem 0.5rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.chalkDot[data-active="true"] {
+  background: var(--accent-volt, #ccff00);
+  color: #040507;
+  border-color: var(--accent-volt, #ccff00);
+  font-weight: 700;
+}
+
+.chalkTitle {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.6rem;
+  font-size: 1.25rem;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  animation: chalkFade 320ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.chalkSvg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0.35rem 0 0.75rem;
+}
+
+.chalkPath {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 0;
+  animation: chalkDraw 700ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes chalkDraw {
+  from { stroke-dashoffset: 420; opacity: 0.2; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes chalkFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chalkNotes {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0 0 0 0.1rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  padding-right: 7.5rem;
+  animation: chalkFade 360ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.chalkNotes li {
+  font-family: "Geist Mono", monospace;
+  font-size: 0.76rem;
+  color: #e2e8f0;
+  line-height: 1.4;
+}
+
+.chalkNotes li::before {
+  content: "✓ ";
+  color: var(--accent-volt, #ccff00);
+}
+
+.chalkTray {
+  position: absolute;
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: 0;
+  height: 7px;
+  border-radius: 6px 6px 0 0;
+  background: rgba(241, 245, 249, 0.16);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 0.8rem;
+}
+
+.chalkTray span:first-child {
+  width: 26px;
+  height: 3px;
+  border-radius: 2px;
+  background: #f8fafc;
+}
+
+.chalkTray span:last-child {
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent-volt, #ccff00);
+}
+
+.teacherCanvas {
+  position: absolute;
+  right: -0.75rem;
+  bottom: -0.75rem;
+  width: 175px;
+  height: 175px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ── Interactive 01 / 02 / 03 Capabilities with 3D Mascot ────────────── */
+.capLayout {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  align-items: stretch;
+  position: relative;
+}
+
+.capMascotCol {
+  position: relative;
+  min-height: 380px;
+}
+
+.capTrackLine {
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: 50%;
+  width: 1px;
+  background: rgba(4, 5, 7, 0.22);
+  transform: translateX(-50%);
+}
+
+.capMascotCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.capList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.capRow {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+  border-radius: 1.25rem;
+  border: 1px solid rgba(4, 5, 7, 0.14);
+  background: rgba(241, 245, 249, 0.72);
+  color: #040507;
+  cursor: pointer;
+  transition:
+    background 220ms ease,
+    border-color 220ms ease,
+    transform 240ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 240ms ease;
+}
+
+.capRow[data-active="true"] {
+  background: #090c12;
+  color: #f8fafc;
+  border-color: rgba(204, 255, 0, 0.45);
+  box-shadow: 0 20px 44px rgba(4, 5, 7, 0.18);
+  transform: translateX(6px);
+}
+
+.capNum {
+  font-family: "Big Shoulders Display", "PP Neue Montreal", sans-serif;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 900;
+  line-height: 0.9;
+  color: rgba(4, 5, 7, 0.35);
+  transition: color 200ms ease;
+}
+
+.capRow[data-active="true"] .capNum {
+  color: var(--accent-volt, #ccff00);
+}
+
+.capBody h3 {
+  margin: 0 0 0.55rem;
+  font-family: "PP Neue Montreal", system-ui, sans-serif;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+  color: #040507;
+}
+
+.capRow[data-active="true"] .capBody h3 {
+  color: #ffffff;
+}
+
+.capText {
+  margin: 0;
+  font-family: "PP Neue Montreal", system-ui, sans-serif;
+  font-size: 1.04rem;
+  line-height: 1.62;
+  color: #1e293b;
+}
+
+.capRow[data-active="true"] .capText {
+  color: #e2e8f0;
+}
+
+.capOutcome {
+  margin: 0.9rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(4, 5, 7, 0.14);
+  font-family: "PP Neue Montreal", system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.capRow[data-active="true"] .capOutcome {
+  color: var(--accent-volt, #ccff00);
+  border-top-color: rgba(204, 255, 0, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badgeWrap::after { animation: none; display: none; }
+  .pillarCard, .badgeWrap, .capRow, .diagStep { transition: border-color 200ms ease; }
+  .chalkPath, .chalkTitle, .chalkNotes { animation: none; }
+}
+
+@media (max-width: 960px) {
+  .diagCard {
+    grid-template-columns: 1fr;
+  }
+
+  .capLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .capMascotCol {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .trustCard {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .badgeWrap {
+    width: fit-content;
+  }
+
+  .pillarsGrid,
+  .modulesGrid,
+  .metricsRow {
+    grid-template-columns: 1fr;
+  }
+}
